@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Michael & Dreena | Wedding Celebration</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;600&family=Lora:ital,wght@0,400..700;1,400..700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel:wght@400;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2D2D2D",
+                        "venue-primary": "#707a4c",
+                        "event-primary": "#4A5D4E",
+                        "background-light": "#F5F1E3",
+                        "background-dark": "#121212",
+                        "card-light": "#ffffff",
+                        "card-dark": "#262626",
+                        "story-primary": "#556b2f",
+                        "timeline-bg": "#f2ebe1",
+                        "timeline-dark": "#1a1816",
+                        "dress-primary": "#556B2F",
+                        "sage-green": "#748c69",
+                        faqPrimary: "#555d42", 
+                        sage: "#7D8C75",
+                        "exact-match": "#849F7B",
+                        "rsvp-primary": "#94a76c",
+                        gold: "#d4af37",
+                    },
+                    fontFamily: {
+                        display: ["Great Vibes", "cursive"],
+                        script: ["Pinyon Script", "cursive"],
+                        serif: ["Playfair Display", "serif"],
+                        sans: ["Montserrat", "sans-serif"],
+                        lora: ["Lora", "serif"],
+                        gothic: ["UnifrakturMaguntia", "serif"],
+                        crimson: ["Crimson Pro", "serif"],
+                        cinzel: ["Cinzel", "serif"],
+                        heading: ["Cinzel", "serif"],
+                        plus: ["Plus Jakarta Sans", "sans-serif"],
+                        body: ["Lora", "serif"],
+                        rsvpDisplay: ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        "xl": "2.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            body { @apply bg-background-light dark:bg-background-dark text-primary dark:text-gray-200 transition-colors duration-300 antialiased; }
+        }
+
+        /* --- NEW ANIMATION UTILITIES --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform, opacity;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Interactive Hover Scales */
+        .hover-lift { @apply transition-transform duration-300 hover:-translate-y-2; }
+        .interactive-element { @apply transition-all duration-300 active:scale-95; }
+        
+        /* Pulse for specific highlights */
+        @keyframes soft-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .pulse-on-hover:hover { animation: soft-pulse 2s infinite ease-in-out; }
+        /* ------------------------------- */
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f2ebe1; }
+        ::-webkit-scrollbar-thumb { background: #d1c9bd; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-track { background: #1a1816; }
+        .dark ::-webkit-scrollbar-thumb { background: #333; }
+
+        .gothic-title { font-family: 'UnifrakturMaguntia', serif; }
+        .double-line { border-top: 1px solid currentColor; border-bottom: 4px solid currentColor; padding: 8px 0; }
+        .date-divider { height: 1px; background: currentColor; width: 100%; }
+        
+        .entourage-section h2 { @apply text-2xl md:text-4xl leading-tight mb-2; }
+        .entourage-section p, .entourage-section div, .entourage-section li { @apply text-[14px] md:text-lg; }
+        
+        .decorative-hr {
+            border: 0; height: 1px; background: currentColor; margin: 1rem auto; width: 100%; max-width: 800px; position: relative;
+        }
+        .decorative-hr::before, .decorative-hr::after {
+            content: ''; position: absolute; left: 0; right: 0; height: 1px; background: currentColor;
+        }
+        .decorative-hr::before { top: -3px; }
+        .decorative-hr::after { bottom: -3px; }
+
+        .ornate-timeline-divider { @apply flex items-center justify-center w-full my-8; }
+        .ornate-line { @apply h-[1px] flex-grow bg-primary/30 dark:bg-[#d1c9bd]/30; }
+        .ornate-symbol { @apply px-4 text-2xl font-serif italic opacity-60; }
+
+        .timeline-line { width: 1.5px; background-color: #000; }
+        .dark .timeline-line { background-color: #d1c9bd; }
+        .timeline-item { display: grid; grid-template-columns: 1fr 2px 1fr; align-items: center; gap: 1.5rem; min-height: 100px; }
+
+        .color-dot { width: 48px; height: 48px; border-radius: 50%; display: inline-block; @apply transition-transform hover:scale-125 hover:shadow-lg cursor-help; }
+        @media (min-width: 768px) { .color-dot { width: 60px; height: 60px; } }
+        .content-container { max-width: 800px; margin: 0 auto; }
+
+        .venue-card { @apply relative min-w-full aspect-[4/5] md:aspect-square overflow-hidden rounded-xl shadow-2xl snap-center; }
+        .venue-overlay { background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.5)); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .dot.active { @apply bg-sage-green scale-125; }
+
+        .faq-accordion[open] .arrow-icon { transform: rotate(180deg); }
+        .arrow-icon { transition: transform 0.3s ease; }
+
+        .ornamental-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin: 2rem 0;
+        }
+        .ornamental-divider::before,
+        .ornamental-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #d4af37;
+            max-width: 200px;
+        }
+        .ornamental-divider span {
+            padding: 0 1.5rem;
+            color: #94a76c;
+            font-size: 1.5rem;
+        }
+        .form-input-focus:focus {
+            outline: none;
+            border-color: #94a76c;
+            box-shadow: 0 0 0 1px #94a76c;
+        }
+
+        /* Music Visualizer Animation */
+        .music-bar {
+            width: 3px;
+            height: 15px;
+            background-color: #748c69;
+            margin: 0 1px;
+            animation: bounce 0.8s ease-in-out infinite;
+        }
+        .music-bar:nth-child(2) { animation-delay: 0.1s; }
+        .music-bar:nth-child(3) { animation-delay: 0.2s; }
+        .music-bar:nth-child(4) { animation-delay: 0.3s; }
+        @keyframes bounce {
+            0%, 100% { height: 5px; }
+            50% { height: 18px; }
+        }
+
+        /* --- MASONRY GALLERY STYLES --- */
+        .masonry-container {
+            column-count: 2;
+            column-gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .masonry-container {
+                column-count: 3;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-container {
+                column-count: 4;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .masonry-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #prenup-gallery-page {
+            display: none;
+        }
+        #prenup-gallery-page.active {
+            display: block;
+        }
+
+        /* --- THEMATIC INTRO STYLES --- */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #F5F1E3;
+            transition: opacity 0.8s ease;
+        }
+        .dark #intro-overlay { background-color: #121212; }
+        
+        #loading-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        #envelope-container {
+            display: none;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        #envelope-container.visible {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .envelope-img {
+            max-width: 600px;
+            width: 90vw;
+            cursor: pointer;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        
+        .envelope-img:hover {
+            transform: translateY(-10px) rotate(2deg);
+            filter: brightness(1.05);
+        }
+
+        #main-content {
+            display: none;
+        }
+
+        /* --- MODERN SAGE LOADER --- */
+        .modern-loader {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+        .modern-loader div {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid transparent;
+            border-top-color: #748c69;
+            border-radius: 50%;
+            animation: modern-spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+        }
+        .modern-loader div:nth-child(1) { animation-delay: -0.45s; }
+        .modern-loader div:nth-child(2) { animation-delay: -0.3s; }
+        .modern-loader div:nth-child(3) { animation-delay: -0.15s; }
+        @keyframes modern-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="font-lora">
+
+    <div id="intro-overlay">
+        <div id="loading-screen">
+            <div class="modern-loader">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <p class="font-serif italic text-xl text-sage-green animate-pulse mt-4">Preparing your invitation...</p>
+        </div>
+        <div id="envelope-container">
+            <img src="envelop.png" alt="Wedding Envelope" class="envelope-img" id="wedding-envelope">
+            <p class="text-center mt-6 font-script text-3xl opacity-70">Click to Open</p>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="max-w-4xl mx-auto px-4 py-12 flex flex-col items-center">
+            <header class="w-full text-center mb-8 reveal">
+                <div class="double-line border-primary dark:border-gray-700">
+                    <h1 class="gothic-title text-5xl md:text-8xl text-primary dark:text-gray-100">Save the Date</h1>
+                </div>
+            </header>
+            <div class="w-full mb-12 shadow-2xl overflow-hidden rounded-sm reveal">
+                <img class="w-full h-auto object-cover grayscale-[20%] transition-transform duration-1000 hover:scale-105" src="https://imgur.com/Q5tRErO.jpg"/>
+            </div>
+            <div class="text-center space-y-4 mb-12 reveal">
+                <h2 class="font-script text-6xl md:text-7xl text-primary dark:text-gray-100">Michael & Dreena</h2>
+                <p class="font-serif text-3xl italic tracking-tight opacity-90">are getting married!</p>
+            </div>
+            
+            <div class="w-full max-lg mb-12 reveal">
+                <div class="flex items-center justify-between font-serif text-primary dark:text-gray-200">
+                    <div class="flex-1 text-right pr-6">
+                        <div class="date-divider mb-1 opacity-40"></div>
+                        <span class="uppercase tracking-[0.2em] font-semibold text-sm">Saturday</span>
+                        <div class="date-divider mt-1 opacity-40"></div>
+                    </div>
+                    <div class="text-center px-4 hover:scale-110 transition-transform duration-500 cursor-default">
+                        <span class="block uppercase tracking-[0.3em] text-xs font-bold mb-1">December</span>
+                        <span class="text-7xl font-bold leading-none">26</span>
+                        <span class="block text-lg font-semibold mt-1">2026</span>
+                    </div>
+                    <div class="flex-1 text-left pl-6">
+                        <div class="date-divider mb-1 opacity-40"></div>
+                        <span class="uppercase tracking-[0.2em] font-semibold text-sm">2:00 PM</span>
+                        <div class="date-divider mt-1 opacity-40"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-4 md:gap-8 mb-4 text-center reveal">
+                <div class="flex flex-col hover-lift"><div id="days" class="w-16 h-16 md:w-24 md:h-24 bg-stone-400/30 dark:bg-stone-800 rounded flex items-center justify-center font-serif italic text-2xl">00</div><span class="mt-2 text-[10px] uppercase tracking-widest opacity-70">Days</span></div>
+                <div class="flex flex-col hover-lift"><div id="hours" class="w-16 h-16 md:w-24 md:h-24 bg-stone-400/30 dark:bg-stone-800 rounded flex items-center justify-center font-serif italic text-2xl">00</div><span class="mt-2 text-[10px] uppercase tracking-widest opacity-70">Hours</span></div>
+                <div class="flex flex-col hover-lift"><div id="mins" class="w-16 h-16 md:w-24 md:h-24 bg-stone-400/30 dark:bg-stone-800 rounded flex items-center justify-center font-serif italic text-2xl">00</div><span class="mt-2 text-[10px] uppercase tracking-widest opacity-70">Mins</span></div>
+                <div class="flex flex-col hover-lift"><div id="secs" class="w-16 h-16 md:w-24 md:h-24 bg-stone-400/30 dark:bg-stone-800 rounded flex items-center justify-center font-serif italic text-2xl">00</div><span class="mt-2 text-[10px] uppercase tracking-widest opacity-70">Secs</span></div>
+            </div>
+            <p class="font-serif italic mb-12 reveal" id="countdown-status">Loading countdown...</p>
+
+            <div class="w-full max-w-xl bg-white/50 dark:bg-white/10 backdrop-blur rounded-full px-6 py-3 flex items-center gap-4 border border-stone-200 dark:border-stone-700 mb-4 reveal hover:shadow-lg transition-shadow">
+                <button id="backBtn" class="material-icons text-xl opacity-60 interactive-element">fast_rewind</button>
+                <button id="playBtn" class="material-icons text-3xl hover:text-sage-green transition-colors interactive-element">play_arrow</button>
+                <button id="forwardBtn" class="material-icons text-xl opacity-60 interactive-element">fast_forward</button>
+                <span class="text-xs font-sans">Palagi - TJ Monterde</span>
+                <div id="progressContainer" class="flex-1 h-1 bg-stone-300 dark:bg-stone-700 rounded-full relative overflow-hidden cursor-pointer">
+                    <div id="progressBar" class="absolute left-0 top-0 h-full w-0 bg-primary dark:bg-gray-400 pointer-events-none"></div>
+                </div>
+                <div id="visualizer" class="hidden items-end h-5">
+                    <div class="music-bar"></div>
+                    <div class="music-bar"></div>
+                    <div class="music-bar"></div>
+                    <div class="music-bar"></div>
+                </div>
+                <button id="muteBtn" class="material-icons text-xl opacity-60 interactive-element">volume_up</button>
+                <audio id="weddingMusic" src="Palagi - TJ Monterde (Lyric Video) [9MisSxxUodo].mp3"></audio>
+            </div>
+            <p class="font-sans text-[10px] uppercase tracking-[0.4em] opacity-60 mb-12 reveal">Listen to our wedding song</p>
+        </div>
+
+        <main class="max-w-[1440px] mx-auto shadow-2xl font-lora reveal">
+            <div class="flex flex-col md:flex-row min-h-[600px]">
+                <div class="w-full md:w-1/2 p-8 md:p-16 lg:p-24 bg-background-light dark:bg-zinc-900 flex flex-col justify-center">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8 font-serif">About the Event</h2>
+                    <div class="space-y-6 text-lg leading-relaxed opacity-80">
+                        <p>Due to space and seating constraints, our event operates on an exclusive RSVP basis...</p>
+                        <p>Additionally, we politely request that no children attend. We appreciate your understanding.</p>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 h-[500px] md:h-auto overflow-hidden">
+                    <img class="w-full h-full object-cover grayscale-[20%] transition-transform duration-1000 hover:scale-110" src="https://imgur.com/jmtl5Ic.jpg"/>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row-reverse min-h-[500px]">
+                <div class="w-full md:w-1/2 p-8 md:p-16 lg:p-24 flex flex-col justify-center bg-background-light dark:bg-zinc-900">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8 font-serif">Join Us!</h2>
+                    <p class="text-lg leading-relaxed opacity-80 mb-10">We warmly invite you to join us as we celebrate our wedding day. Your presence would make our joy even more meaningful.</p>
+                    <button onclick="document.getElementById('rsvp-section').scrollIntoView({behavior: 'smooth'})" class="w-fit px-8 py-3 bg-[#4A5D4E] text-white uppercase tracking-widest text-sm hover:bg-opacity-90 shadow-lg hover:shadow-xl transition-all interactive-element">RSVP Now</button>
+                </div>
+                <div class="w-full md:w-1/2 h-[400px] md:h-auto overflow-hidden">
+                    <img class="w-full h-full object-cover grayscale-[20%] transition-transform duration-1000 hover:scale-110" src="https://imgur.com/cg3rFTn.jpg"/>
+                </div>
+            </div>
+        </main>
+
+        <section class="relative w-full h-[65vh] overflow-hidden mt-12 reveal">
+            <img class="w-full h-full object-cover object-center grayscale-[20%] brightness-95" src="https://imgur.com/dWRXUEJ.jpg"/>
+            <div class="absolute inset-0 bg-black/5 pointer-events-none"></div>
+        </section>
+        
+        <section class="relative -mt-32 md:-mt-48 px-4 pb-20 max-w-5xl mx-auto z-10 reveal">
+            <div class="bg-card-light dark:bg-card-dark rounded-t-xl md:rounded-t-[4rem] shadow-2xl p-8 md:p-16 lg:p-24 transition-colors duration-300">
+                <h1 class="font-script text-story-primary text-5xl md:text-7xl lg:text-8xl mb-12 md:mb-16 tracking-tight leading-tight">
+                    Love in the Time of Stillness
+                </h1>
+                <div class="space-y-10 text-gray-700 dark:text-gray-300 text-lg md:text-xl leading-relaxed max-w-4xl mx-auto font-serif">
+                    <p>
+                        In the quiet days of the pandemic, when the world slowed and life took on a gentler pace, 
+                        Dreena and Michael found each other in the most unexpected way. What began as a simple 
+                        online conversation quickly turned into a deep connection, built on long talks, shared 
+                        silences, and the comfort of knowing someone truly understood. While the world outside 
+                        stood still, their hearts moved closer, and love quietly bloomed between them.
+                    </p>
+                    <p>
+                        On January 14, 2024, after years of growing together through life's challenges and quiet joys, 
+                        Dreena and Michael got engaged. In that moment, they chose each other — not just for now, 
+                        but for always. Surrounded by the stillness that had once brought them together, they 
+                        decided to tie the knot, ready to face the future hand in hand, with a love that had already 
+                        proven strong in the silence.
+                    </p>
+                    <blockquote class="italic text-gray-800 dark:text-gray-200 border-l-2 border-story-primary/20 pl-6 md:pl-8 py-2">
+                        “In a time marked by distance and uncertainty, they built something enduring — a quiet, 
+                        steady kind of love that reminded them both that even in the darkest seasons, connection 
+                        finds a way to bloom.”
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto px-4 py-16 flex flex-col items-center font-crimson entourage-section">
+            <header class="mb-12 text-center w-full reveal">
+                <h1 class="font-script text-6xl md:text-8xl mb-2">The Entourage</h1>
+                <div class="decorative-hr opacity-40"></div>
+            </header>
+
+            <div class="w-full max-w-3xl space-y-12 text-center">
+                <div class="reveal">
+                    <h2 class="gothic-title">Officiant</h2>
+                    <p class="italic">Fr. Arturito Patricio Alonzo</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-0 reveal">
+                    <div class="text-right pr-6 md:pr-12">
+                        <h2 class="gothic-title">Parents of the Groom</h2>
+                        <p>Mr. Michael Damasco Sr</p><p>Mrs. Violeta Damasco</p>
+                    </div>
+                    <div class="text-left pl-6 md:pl-12">
+                        <h2 class="gothic-title">Parents of the Bride</h2>
+                        <p>Mr. Sammy Fabian Sr.</p><p>Mrs. Virgina Fabian</p>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <h2 class="gothic-title">Principal Sponsors</h2>
+                    <p class="italic text-[10px] uppercase tracking-widest mb-6">To stand as witness to our vows</p>
+                    <div class="grid grid-cols-2 gap-0">
+                        <div class="text-right pr-6 md:pr-12 space-y-1">
+                            <div>Mr. Elaina Mosley</div><div>Mr. Rayden Jennings</div><div>Mr. Palmer Winters</div><div>Mr. Deandre Daugherty</div><div>Mr. Magdalena Vega</div><div>Mr. Aidan Delarosa</div><div>Mr. Iyla Strickland</div><div>Mr. Keegan Combs</div><div>Mr. Irene Graves</div><div>Mr. Cesar Vargas</div><div>Mr. Andrea Ayers</div><div>Mr. Ulises Lara</div>
+                        </div>
+                        <div class="text-left pl-6 md:pl-12 space-y-1">
+                            <div>Mrs. Heidi Moran</div><div>Mrs. Tate Higgins</div><div>Mrs. Leighton Hancock</div><div>Mrs. Rex Logan</div><div>Mrs. Kora Sellers</div><div>Mrs. Madden Kane</div><div>Mrs. Ellianna Simmons</div><div>Mrs. Harrison Ramirez</div><div>Mrs. Grace Bishop</div><div>Mrs. Paxton Beltran</div><div>Mrs. Kaydence Chapman</div><div>Mrs. Knox Rios</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-0 reveal">
+                    <div class="text-right pr-6 md:pr-12">
+                        <h2 class="gothic-title">Best Man</h2>
+                        <p>Jungie Cudera</p>
+                    </div>
+                    <div class="text-left pl-6 md:pl-12">
+                        <h2 class="gothic-title">Maid of Honor</h2>
+                        <p>Gloria Lucson</p>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <h2 class="gothic-title">Secondary Sponsors</h2>
+                    <div class="grid grid-cols-2 gap-0 mb-4">
+                        <div class="text-right pr-6 md:pr-12">
+                            <p class="italic text-[10px] uppercase opacity-60 mb-1">To light our path</p>
+                            <p>Florence Pasiblanca</p><p>Charissa Castro</p>
+                        </div>
+                        <div class="text-left pl-6 md:pl-12">
+                            <p class="italic text-[10px] uppercase opacity-60 mb-1">To cloth us as one</p>
+                            <p>Jay-ar Soliven</p><p>Josephine Villalobos</p>
+                        </div>
+                    </div>
+                    <p class="italic text-[10px] uppercase opacity-60 mb-1">To bind us together</p>
+                    <p>Ralado Alcantara</p><p>jenny Lucson</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-0 border-t border-b border-primary/10 py-8 reveal">
+                    <div class="text-right pr-6 md:pr-12">
+                        <h2 class="gothic-title">Groomsmen</h2>
+                        <ul class="space-y-1">
+                            <li>Lexie Bailey</li><li>Axel Norton</li><li>Kylee Leonard</li><li>Ricardo Cross</li><li>Nayeli Rivers</li><li>Bear Chambers</li><li>Makayla Potts</li><li>Alfred Rasmussen</li><li>Esperanza Hahn</li><li>Kabir Heath</li>
+                        </ul>
+                    </div>
+                    <div class="text-left pl-6 md:pl-12">
+                        <h2 class="gothic-title">Bridesmaids</h2>
+                        <ul class="space-y-1">
+                            <li>Kabir Heath</li><li>Amani Quintana</li><li>Kelvin Stanley</li><li>Gracelyn Melendez</li><li>Nikolas Alfaro</li><li>Yasmin Rivas</li><li>Damon Bean</li><li>Jenesis Newton</li><li>Santino Marks</li><li>Monica Hill</li></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-0 reveal">
+                    <div class="text-right pr-6 md:pr-12">
+                        <h2 class="gothic-title">Ring Bearer</h2>
+                        <p>Keefe Jheyvin Villarosa</p>
+                    </div>
+                    <div class="text-left pl-6 md:pl-12">
+                        <h2 class="gothic-title">Bible Bearer</h2>
+                        <p>Angelo Fabua</p>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <h2 class="gothic-title">Coin Bearer</h2>
+                    <p>Rhea Shee</p>
+                </div>
+
+                <div class="pb-12 reveal"><h2 class="gothic-title">Flower Girls</h2>
+                    <ul class="space-y-1">
+                        <li>Layla Woods</li><li>Zion Malone</li><li>Skyler Murphy</li><li>Cameron Benton</li><li>Anais Blackburn</li><li>Zahir Hester</li><li>Zendaya Hall</li>
+                    </ul>
+                </div>
+            <div class="mt-12 text-center font-script text-13xl md:text-15xl text-story-primary drop-shadow-sm reveal">
+                Thank you for being part of our story
+            </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto px-4 py-12 font-cinzel text-primary dark:text-[#d1c9bd]">
+            <header class="mb-12 reveal">
+                <div class="ornate-timeline-divider">
+                    <div class="ornate-line"></div>
+                    <span class="ornate-symbol">❧</span>
+                    <div class="ornate-line"></div>
+                </div>
+                <h1 class="font-gothic text-5xl md:text-6xl text-center leading-tight mb-4">
+                    The Wedding<br/>Timeline
+                </h1>
+            </header>
+            <main class="relative flex-grow">
+                <div class="space-y-4">
+                    <div class="timeline-item reveal">
+                        <div class="flex justify-end pr-2"><span class="material-icons text-4xl opacity-80">directions_car</span></div>
+                        <div class="relative h-full flex justify-center">
+                            <div class="timeline-line h-full"></div>
+                            <span class="material-icons absolute top-1/2 -translate-y-1/2 text-[10px] left-[-4px]">favorite</span>
+                        </div>
+                        <div class="pl-2">
+                            <div class="text-xs md:text-sm tracking-widest font-bold">1:00 PM</div>
+                            <div class="text-[10px] md:text-xs tracking-tighter uppercase font-bold border-b border-black dark:border-[#d1c9bd] pb-1 w-fit">Departure to Church</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="flex justify-end pr-2"><span class="material-icons text-4xl opacity-80">favorite_border</span></div>
+                        <div class="relative h-full flex justify-center">
+                            <div class="timeline-line h-full"></div>
+                            <span class="material-icons absolute top-1/2 -translate-y-1/2 text-[10px] left-[-4px]">favorite</span>
+                        </div>
+                        <div class="pl-2">
+                            <div class="text-xs md:text-sm tracking-widest font-bold">2:00 PM</div>
+                            <div class="text-[10px] md:text-xs tracking-tighter uppercase font-bold border-b border-black dark:border-[#d1c9bd] pb-1 w-fit">Wedding Ceremony</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="flex justify-end pr-2"><span class="material-icons text-4xl opacity-80">wc</span></div>
+                        <div class="relative h-full flex justify-center">
+                            <div class="timeline-line h-full"></div>
+                            <span class="material-icons absolute top-1/2 -translate-y-1/2 text-[10px] left-[-4px]">favorite</span>
+                        </div>
+                        <div class="pl-2">
+                            <div class="text-xs md:text-sm tracking-widest font-bold">3:30 PM</div>
+                            <div class="text-[10px] md:text-xs tracking-tighter uppercase font-bold border-b border-black dark:border-[#d1c9bd] pb-1 w-fit">Sequence Pictorial</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="flex justify-end pr-2"><span class="material-icons text-4xl opacity-80">photo_camera</span></div>
+                        <div class="relative h-full flex justify-center">
+                            <div class="timeline-line h-full"></div>
+                            <span class="material-icons absolute top-1/2 -translate-y-1/2 text-[10px] left-[-4px]">favorite</span>
+                        </div>
+                        <div class="pl-2">
+                            <div class="text-xs md:text-sm tracking-widest font-bold">4:30 PM</div>
+                            <div class="text-[10px] md:text-xs tracking-tighter uppercase font-bold border-b border-black dark:border-[#d1c9bd] pb-1 w-fit leading-tight">Post Nup and<br/>Cocktails</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="flex justify-end pr-2"><span class="material-icons text-4xl opacity-80">celebration</span></div>
+                        <div class="relative h-full flex justify-center">
+                            <div class="timeline-line h-full"></div>
+                            <span class="material-icons absolute top-1/2 -translate-y-1/2 text-[10px] left-[-4px]">favorite</span>
+                        </div>
+                        <div class="pl-2">
+                            <div class="text-xs md:text-sm tracking-widest font-bold">6:00 PM</div>
+                            <div class="text-[10px] md:text-xs tracking-tighter uppercase font-bold border-b border-black dark:border-[#d1c9bd] pb-1 w-fit">Reception Starts</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="flex justify-end pr-2"><span class="material-icons text-4xl opacity-80">restaurant</span></div>
+                        <div class="relative h-full flex justify-center">
+                            <div class="timeline-line h-full"></div>
+                            <span class="material-icons absolute top-1/2 -translate-y-1/2 text-[10px] left-[-4px]">favorite</span>
+                        </div>
+                        <div class="pl-2">
+                            <div class="text-xs md:text-sm tracking-widest font-bold">6:30 PM</div>
+                            <div class="text-[10px] md:text-xs tracking-tighter uppercase font-bold border-b border-black dark:border-[#d1c9bd] pb-1 w-fit">Dinner</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="flex justify-end pr-2"><span class="material-icons text-4xl opacity-80">calendar_today</span></div>
+                        <div class="relative h-full flex justify-center">
+                            <div class="timeline-line h-full"></div>
+                            <span class="material-icons absolute top-1/2 -translate-y-1/2 text-[10px] left-[-4px]">favorite</span>
+                        </div>
+                        <div class="pl-2">
+                            <div class="text-xs md:text-sm tracking-widest font-bold">7:00 PM</div>
+                            <div class="text-[10px] md:text-xs tracking-tighter uppercase font-bold border-b border-black dark:border-[#d1c9bd] pb-1 w-fit uppercase">Program Part 2</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="flex justify-end pr-2"><span class="material-icons text-4xl opacity-80">blur_on</span></div>
+                        <div class="relative h-full flex justify-center pb-8">
+                            <div class="timeline-line h-full"></div>
+                            <span class="material-icons absolute top-1/2 -translate-y-1/2 text-[10px] left-[-4px]">favorite</span>
+                        </div>
+                        <div class="pl-2">
+                            <div class="text-xs md:text-sm tracking-widest font-bold">9:00 PM</div>
+                            <div class="text-[10px] md:text-xs tracking-tighter uppercase font-bold border-b border-black dark:border-[#d1c9bd] pb-1 w-fit">Party Party</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <div class="mt-16 mb-8 text-center reveal">
+                <div class="ornate-timeline-divider">
+                    <div class="ornate-line"></div>
+                    <span class="ornate-symbol">❧</span>
+                    <div class="ornate-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <main class="content-container px-6 py-6 text-center font-lora">
+            <div class="mb-8 reveal">
+                <h2 class="font-display text-5xl md:text-7xl text-stone-700 dark:text-stone-300">Dress Code</h2>
+            </div>
+
+            <div class="mb-16 reveal">
+                <h3 class="font-heading font-bold text-lg md:text-xl tracking-widest mb-2">PRINCIPAL SPONSORS:</h3>
+                <p class="text-sm md:text-base mb-1">LADIES: LONG GOWN (BEIGE)</p>
+                <p class="text-sm md:text-base mb-8 uppercase">Gentlemen - Barong and Black Pants</p>
+
+                <div class="flex justify-center mb-8">
+                    <div class="relative w-64 h-80 flex items-center justify-center overflow-hidden rounded-lg shadow-xl hover:shadow-2xl transition-shadow group">
+                        <img alt="Principal Sponsors Attire" class="w-64 h-80 object-cover transition-transform duration-700 group-hover:scale-110" src="Barong.png"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-16 reveal">
+                <h3 class="font-heading font-bold text-lg md:text-xl tracking-widest mb-2">GUESTS:</h3>
+                <p class="text-sm md:text-base mb-1 uppercase">Ladies - Long Gown / Long Dress</p>
+                <p class="text-sm md:text-base mb-8 uppercase">Gentlemen - Anything Formal</p>
+
+                <div class="flex justify-center mb-8">
+                    <div class="relative w-64 h-80 flex items-center justify-center overflow-hidden rounded-lg shadow-xl hover:shadow-2xl transition-shadow group">
+                        <img alt="Guest Attire" class="w-64 h-80 object-cover transition-transform duration-700 group-hover:scale-110" src="Greenattire.png"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-12 italic text-stone-600 dark:text-stone-400 max-w-lg mx-auto leading-relaxed px-4 reveal">
+                "You may glam up in these shades but your smile is the best you can wear!"
+            </div>
+
+            <div class="mb-16 reveal">
+                <div class="flex justify-center gap-3 md:gap-4 mb-4">
+                    <div class="color-dot bg-[#E2F0B6]"></div>
+                    <div class="color-dot bg-[#99B065]"></div>
+                    <div class="color-dot bg-[#7D8A2E]"></div>
+                    <div class="color-dot bg-[#6B705C]"></div>
+                    <div class="color-dot bg-[#585E44]"></div>
+                </div>
+                <div class="flex justify-center gap-3 md:gap-4">
+                    <div class="color-dot bg-[#E9DCC0]"></div>
+                    <div class="color-dot bg-[#A68054]"></div>
+                    <div class="color-dot bg-[#8B5E3C]"></div>
+                    <div class="color-dot bg-[#4A3728]"></div>
+                </div>
+            </div>
+
+            <div class="space-y-6 text-sm md:text-base leading-relaxed text-stone-700 dark:text-stone-300 px-4 mb-16 italic reveal">
+                <p>
+                We kindly request that all guests honor the dress code by avoiding overly casual attire such as polo shirts, slippers, denim, and jeans.
+                </p>
+                <p>
+                Please adhere to the specified dress code and color motif provided. Dressing accordingly is deeply appreciated, as it will contribute to the elegance and harmony of our celebration.
+                </p>
+                <p>
+                We look forward to seeing you in your finest that complements our chosen theme!
+                </p>
+            </div>
+
+            <div class="border-b-2 border-stone-400 dark:border-stone-600 w-full mb-12 reveal"></div>
+        </main>
+
+        <section class="max-w-7xl mx-auto px-6 py-12 lg:py-24 font-lora border-t border-stone-200 dark:border-stone-800">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                <div class="flex flex-col justify-center text-center lg:text-left space-y-8 reveal">
+                    <div class="space-y-4">
+                        <h2 class="font-display text-venue-primary text-5xl lg:text-6xl mb-2">The Venues</h2>
+                        <div class="w-24 h-px bg-venue-primary opacity-30 mx-auto lg:mx-0"></div>
+                    </div>
+                    <div class="space-y-6 max-w-lg mx-auto lg:mx-0">
+                        <p class="font-serif italic text-2xl lg:text-3xl leading-relaxed text-gray-700 dark:text-gray-300">
+                            "Having you celebrate with us is more than enough..."
+                        </p>
+                        <p class="font-plus font-light text-lg tracking-wide leading-relaxed text-gray-600 dark:text-gray-400">
+                            Swipe to view details for both our wedding Ceremony and the Reception celebration.
+                        </p>
+                        <p class="font-serif text-xl font-medium text-venue-primary">
+                            Thank you for your love and support.
+                        </p>
+                    </div>
+                    <div class="pt-4 flex justify-center lg:justify-start">
+                        <button class="px-8 py-3 border border-venue-primary text-venue-primary hover:bg-venue-primary hover:text-white transition-all duration-300 font-sans tracking-widest text-sm uppercase rounded-full interactive-element">
+                            Ceremony & Reception
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative w-full max-w-md mx-auto reveal">
+                    <div id="venue-carousel" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth">
+                        <div class="venue-card">
+                            <img alt="Cebu Metropolitan Cathedral Exterior" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB432NLjvAYfGprfhHuY0j3jPsMdPqK5hQHbvYD0pdIBsMkTfF2gpnObxRTqbJlXniaDqi8tx6496dhAtDM1gVbln81hWy1lTVfdAq8NkxOEppoDYs7b_aHS3RVGt3fC1ch1Q58U1Ry4t5bIDlzsgyEnzzowMyl3QdJiJJsJMm-zJseu0Rzr83TCoitJThce3xLpcAdczpiYphdwuNu6WZeu-ElsB7GldSNuE00bMZVOJ8ntNKObAXHYm8GwfzD3z76k9l_zcdPL9qb"/>
+                            <div class="absolute inset-0 venue-overlay flex flex-col items-center justify-center text-white text-center p-8">
+                                <div class="bg-black/20 backdrop-blur-[2px] w-full h-full absolute inset-0"></div>
+                                <div class="relative z-10 flex flex-col items-center">
+                                    <h3 class="font-plus font-semibold tracking-[0.3em] text-lg lg:text-2xl mb-2 drop-shadow-lg uppercase">Ceremony</h3>
+                                    <p class="font-serif text-lg lg:text-xl mb-12 opacity-90 drop-shadow-md">St Joseph Church Aritao</p>
+                                    <a class="inline-block px-10 py-4 bg-venue-primary hover:bg-[#5a623d] text-white font-sans font-semibold tracking-widest rounded-full transition-all duration-300 shadow-xl border border-white/20 active:scale-95" href="https://maps.app.goo.gl/Lc66K7ovYGQQBwDp7">
+                                        VIEW MAP
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="venue-card">
+                            <img alt="Reception Venue" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx-UJcgs303Uwzl0dIggLwjMtAVQZPhQ-YmrMZSCmgwrdkEG5qi4Ir4Ja_cBLQQayxKLB1JIa0Aa_oI89FSESNoUIdWg3JQBKaOR8adBPHcGUIMSNtewxTguUfo0peYaaFzaby_NsU7aS3lirJdSygTta-dgFVN1-NmZSVe_g75WWwlI3KuOLst3osa931DA3grSFlm4mc-C_udNKhCfxdO4qe7H0MWYp7WI3E-Sn_8z8mj7Unar3pVkWyi0OW8G_UtTaR5u6UNKlE"/>
+                            <div class="absolute inset-0 venue-overlay flex flex-col items-center justify-center text-white text-center p-8">
+                                <div class="bg-black/20 backdrop-blur-[2px] w-full h-full absolute inset-0"></div>
+                                <div class="relative z-10 flex flex-col items-center">
+                                    <h3 class="font-plus font-semibold tracking-[0.3em] text-lg lg:text-2xl mb-2 drop-shadow-lg uppercase">Reception</h3>
+                                    <p class="font-serif text-lg lg:text-xl mb-12 opacity-90 drop-shadow-md">Dinner & Celebration to follow</p>
+                                    <a class="inline-block px-10 py-4 bg-sage-green hover:bg-[#63785a] text-white font-sans font-semibold tracking-widest rounded-full transition-all duration-300 shadow-xl border border-white/20 active:scale-95" href="https://maps.app.goo.gl/6zeeQ9dcHQ5wbbY37">
+                                        VIEW MAP
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+                        <div id="dot0" class="dot active w-2.5 h-2.5 rounded-full bg-white/50 transition-all duration-300"></div>
+                        <div id="dot1" class="dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-24 mb-24 opacity-20 reveal">
+                <div class="h-px w-full bg-gray-400 dark:bg-gray-600 mb-1"></div>
+                <div class="h-px w-full bg-gray-400 dark:bg-gray-600"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto overflow-hidden rounded-xl shadow-lg border-4 border-white dark:border-gray-800 reveal">
+                <img alt="Couple" class="w-full h-[400px] object-cover transition-transform duration-1000 hover:scale-105" src="https://imgur.com/h281C8T.jpg"/>
+            </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-6 py-16 md:py-24 font-lora reveal">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left space-y-6">
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-primary dark:text-gray-100">
+                        A Note On Gifts
+                    </h2>
+                    <div class="text-lg md:text-xl leading-relaxed opacity-80 text-primary dark:text-gray-300">
+                        <p>
+                            Having you celebrate with us is more than enough. But if you would like to give a gift, 
+                            a small contribution through our QR code would help us build our future home together. 
+                            Thank you for your love and support.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center justify-center">
+                    <div class="bg-white p-4 shadow-xl rounded-sm dark:bg-zinc-800 border border-stone-200 dark:border-stone-700 hover:rotate-3 transition-transform duration-500">
+                        <img alt="Gift QR Code" class="w-64 h-64 md:w-72 md:h-72 object-contain" src="Qrcode.png"/>
+                    </div>
+                    <p class="mt-6 font-cinzel text-xs md:text-sm tracking-[0.3em] uppercase font-bold opacity-70">
+                        Scan to Contribute
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-faqPrimary pt-16 pb-20 px-4 md:px-0 reveal">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <div class="inline-block border-y border-white/30 py-4 px-8">
+                        <h2 class="text-white font-display text-4xl md:text-5xl lg:text-6xl">Frequently Asked Questions</h2>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <details class="faq-accordion group border border-white/20 bg-faqPrimary hover:bg-[#5f6749] transition-all">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                            <div class="flex items-center gap-6">
+                                <span class="material-symbols-outlined text-sage text-3xl">mail</span>
+                                <span class="text-white font-display text-lg">Rsvp</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sage arrow-icon">expand_more</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-white/90 font-sans text-sm leading-relaxed ml-14">
+                            Please RSVP through our website link provided in the invitation by November 31, 2026. Your early response helps us finalize arrangements with our vendors.
+                        </div>
+                    </details>
+                    <details class="faq-accordion group border border-white/20 bg-faqPrimary hover:bg-[#5f6749] transition-all">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                            <div class="flex items-center gap-6">
+                                <span class="material-symbols-outlined text-sage text-3xl">local_parking</span>
+                                <span class="text-white font-display text-lg">Is there parking space available for my car?</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sage arrow-icon">expand_more</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-white/90 font-sans text-sm leading-relaxed ml-14">
+                            Yes, the venue offers ample complimentary parking for all guests. Valet services will also be available at the main entrance.
+                        </div>
+                    </details>
+                    <details class="faq-accordion group border border-white/20 bg-faqPrimary hover:bg-[#5f6749] transition-all">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                            <div class="flex items-center gap-6">
+                                <span class="material-symbols-outlined text-sage text-3xl">logout</span>
+                                <span class="text-white font-display text-lg">When is the appropriate time to leave?</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sage arrow-icon">expand_more</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-white/90 font-sans text-sm leading-relaxed ml-14">
+                            While we'd love for you to stay until the very end of the celebration around midnight, please feel free to depart when you feel most comfortable after the main reception program.
+                        </div>
+                    </details>
+                    <details class="faq-accordion group border border-white/20 bg-faqPrimary hover:bg-[#5f6749] transition-all">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                            <div class="flex items-center gap-6">
+                                <span class="material-symbols-outlined text-sage text-3xl">celebration</span>
+                                <span class="text-white font-display text-lg">How can I help the couple have a great time?</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sage arrow-icon">expand_more</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-white/90 font-sans text-sm leading-relaxed ml-14">
+                            Your presence and energy are the best gifts! Join us on the dance floor, participate in the activities, and share your joy with us throughout the day.
+                        </div>
+                    </details>
+                    <details class="faq-accordion group border border-white/20 bg-faqPrimary hover:bg-[#5f6749] transition-all">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                            <div class="flex items-center gap-6">
+                                <span class="material-symbols-outlined text-sage text-3xl">person_add</span>
+                                <span class="text-white font-display text-lg">May I invite a "Plus One" to the event?</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sage arrow-icon">expand_more</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-white/90 font-sans text-sm leading-relaxed ml-14">
+                            Due to venue capacity, we can only accommodate those specifically named on your invitation. If your invite includes "and Guest," you are welcome to bring a plus one.
+                        </div>
+                    </details>
+                    <details class="faq-accordion group border border-white/20 bg-faqPrimary hover:bg-[#5f6749] transition-all">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                            <div class="flex items-center gap-6">
+                                <span class="material-symbols-outlined text-sage text-3xl">child_friendly</span>
+                                <span class="text-white font-display text-lg">May I invite kids to the wedding?</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sage arrow-icon">expand_more</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-white/90 font-sans text-sm leading-relaxed ml-14">
+                            We love your little ones! However, we have decided to make our wedding an adults-only celebration. We hope you understand and can still join us.
+                        </div>
+                    </details>
+                    <details class="faq-accordion group border border-white/20 bg-faqPrimary hover:bg-[#5f6749] transition-all">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                            <div class="flex items-center gap-6">
+                                <span class="material-symbols-outlined text-sage text-3xl">event_seat</span>
+                                <span class="text-white font-display text-lg">Can I sit anywhere at the reception?</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sage arrow-icon">expand_more</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-white/90 font-sans text-sm leading-relaxed ml-14">
+                            We will have a seating chart prepared to ensure everyone is comfortable. Please look for your name and table number at the reception entrance.
+                        </div>
+                    </details>
+                    <details class="faq-accordion group border border-white/20 bg-faqPrimary hover:bg-[#5f6749] transition-all">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                            <div class="flex items-center gap-6">
+                                <span class="material-symbols-outlined text-sage text-3xl">photo_camera</span>
+                                <span class="text-white font-display text-lg">Am I allowed to take pictures during the ceremony?</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sage arrow-icon">expand_more</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-white/90 font-sans text-sm leading-relaxed ml-14">
+                            We are having an "unplugged" ceremony. We kindly ask that you keep your phones and cameras away until the reception so our professional photographers can capture the moment.
+                        </div>
+                    </details>
+                </div>
+                <div class="mt-12 relative rounded-2xl overflow-hidden group">
+                    <img alt="Prenup" class="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-105" src="https://imgur.com/YeBcqXa.jpg"/>
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                        <button id="show-gallery-btn" class="bg-faqPrimary/90 hover:bg-faqPrimary text-white font-display px-8 py-3 rounded-full border border-white/30 backdrop-blur-sm transition-all transform hover:scale-105 tracking-widest text-3xl shadow-2xl">
+                            Prenup Photos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <header class="w-full h-[60vh] overflow-hidden relative reveal">
+            <img alt="Last Photo" class="w-full h-full object-cover" src="https://i.imgur.com/QK0jI2e.jpeg"/>
+            <div class="absolute inset-0 bg-black/10"></div>
+        </header>
+        
+        <main id="rsvp-section" class="max-w-3xl mx-auto px-6 py-16 text-center">
+            <div class="mb-12 reveal">
+                <div class="ornamental-divider">
+                    <span class="material-icons">local_florist</span>
+                </div>
+                <h1 class="font-rsvpDisplay text-7xl md:text-8xl tracking-tight text-gray-900 dark:text-white uppercase">
+                    RSVP
+                </h1>
+                <div class="ornamental-divider">
+                    <span class="material-icons">local_florist</span>
+                </div>
+            </div>
+            
+            <div class="space-y-6 mb-12 reveal">
+                <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 font-rsvpDisplay italic">
+                    We are excited to celebrate our Wedding with our closest families and friends!
+                </p>
+                <p class="text-lg text-gray-600 dark:text-gray-400">
+                    The favor of a response is requested before<br/>
+                    <span class="font-bold text-gray-900 dark:text-white border-b border-gold pb-1">Novemver 31, 2025.</span> Thank you!
+                </p>
+            </div>
+            
+            <form id="rsvp-form" class="text-left max-w-2xl mx-auto space-y-8 reveal">
+                <div class="flex flex-col space-y-2">
+                    <label class="text-lg font-rsvpDisplay text-gray-800 dark:text-gray-200" for="name">Name:</label>
+                    <input class="w-full bg-white dark:bg-gray-800 border-none shadow-sm h-14 px-4 text-lg form-input-focus transition-all duration-200" id="name" name="name" placeholder="Enter your full name" type="text" required/>
+                </div>
+                <div class="flex flex-col space-y-2">
+                    <label class="text-lg font-rsvpDisplay text-gray-800 dark:text-gray-200" for="message">Message:</label>
+                    <textarea class="w-full bg-white dark:bg-gray-800 border-none shadow-sm p-4 text-lg form-input-focus transition-all duration-200 resize-none" id="message" name="message" placeholder="Share a message with the couple..." rows="4"></textarea>
+                </div>
+                <div class="flex flex-col space-y-4 pt-4">
+                    <p class="text-lg font-rsvpDisplay text-gray-800 dark:text-gray-200">Are you attending?</p>
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input class="w-5 h-5 text-rsvp-primary focus:ring-rsvp-primary border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800" name="attending" type="radio" value="yes" required/>
+                        <span class="text-lg text-gray-700 dark:text-gray-300 italic group-hover:text-rsvp-primary transition-colors">Yes, I'll be there.</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input class="w-5 h-5 text-rsvp-primary focus:ring-rsvp-primary border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800" name="attending" type="radio" value="no"/>
+                        <span class="text-lg text-gray-700 dark:text-gray-300 italic group-hover:text-rsvp-primary transition-colors">No, I can't make it.</span>
+                    </label>
+                </div>
+                <div class="flex justify-center pt-10">
+                    <button id="rsvp-submit-btn" class="bg-rsvp-primary hover:bg-[#869862] text-white font-rsvpDisplay text-xl tracking-[0.2em] px-16 py-4 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg uppercase interactive-element" type="submit">
+                        Submit
+                    </button>
+                </div>
+                <div id="rsvp-status" class="hidden text-center font-serif italic text-lg mt-4 text-rsvp-primary"></div>
+            </form>
+        </main>
+
+        <footer class="bg-exact-match py-32 px-4 transition-colors duration-300 reveal">
+            <div class="max-w-4xl mx-auto flex flex-col items-center">
+                <div class="w-64 h-auto mb-12 flex items-center justify-center pulse-on-hover transition-all duration-500 cursor-pointer">
+                    <img class="max-w-full h-auto object-contain mix-blend-normal opacity-100 grayscale-0" 
+                         src="Monogram.png" 
+                         alt="Monogram" 
+                         onerror="this.style.display='none'"/>
+                </div>
+                <h1 class="font-gothic text-white text-5xl md:text-7xl text-center mb-10 tracking-wide leading-tight">
+                    Michael & Dreena
+                </h1>
+                <div class="w-full max-xs h-[1px] bg-white mb-10 opacity-60"></div>
+                <div class="font-gothic text-3xl md:text-4xl tracking-widest text-white">
+                    12.26.2026
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="prenup-gallery-page" class="min-h-screen bg-background-light dark:bg-background-dark py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <button id="back-to-home" class="mb-12 flex items-center gap-2 text-primary dark:text-gray-200 hover:text-sage-green transition-colors font-sans uppercase tracking-widest text-sm">
+                <span class="material-icons">arrow_back</span> Back to Invitation
+            </button>
+            
+            <header class="text-center mb-16">
+                <h2 class="font-display text-venue-primary text-6xl md:text-8xl mb-4">Our Engagement</h2>
+                <p class="font-serif italic text-xl opacity-70">Moments frozen in time</p>
+                <div class="ornate-timeline-divider max-w-sm mx-auto">
+                    <div class="ornate-line"></div>
+                    <span class="ornate-symbol">❧</span>
+                    <div class="ornate-line"></div>
+                </div>
+            </header>
+
+            <div class="masonry-container">
+                <div class="masonry-item"><img src="https://imgur.com/cSo0JaW.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/pyNBLAo.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/njOGaQm.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/Uq2sQ75.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/rUMTJit.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/r3L5N9a.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/nqFjURj.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/yKiAomx.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/YeBcqXa.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/h281C8T.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/dWRXUEJ.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/cg3rFTn.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/7sALhjn.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/3kYPf46.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/mRLy94d.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/jmtl5Ic.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/Q5tRErO.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/kPJK01Y.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/IrZJh9M.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/17EaIyR.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://imgur.com/6OiMoJA.jpg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://i.imgur.com/QK0jI2e.jpeg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://i.imgur.com/BzS7Ai0.jpeg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://i.imgur.com/ywlRPSE.jpeg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://i.imgur.com/2tbdVdF.jpeg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://i.imgur.com/8gKnI47.jpeg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+                <div class="masonry-item"><img src="https://i.imgur.com/bfwoiiX.jpeg" class="w-full rounded shadow-md hover:shadow-xl transition-shadow" alt="Engagement Photo"></div>
+            </div>
+            
+            <footer class="mt-24 text-center pb-12">
+                <p class="font-script text-5xl text-venue-primary">Michael & Dreena</p>
+            </footer>
+        </div>
+    </div>
+
+    <div class="fixed bottom-4 right-4 flex flex-col gap-2 z-50">
+        <button class="p-3 bg-white dark:bg-gray-800 rounded-full shadow-lg border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-white transition-all hover:scale-110 active:scale-95" onclick="document.documentElement.classList.toggle('dark')">
+            <span class="material-symbols-outlined block dark:hidden">dark_mode</span>
+            <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+        </button>
+        <button class="bg-stone-600 dark:bg-stone-500 text-white p-3 rounded-full shadow-lg hover:bg-stone-700 transition-all hover:scale-110 active:scale-95" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <svg fill="currentColor" height="24" viewBox="0 -960 960 960" width="24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"></path>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        // Intro Animation Logic
+        window.addEventListener('load', () => {
+            const loadingScreen = document.getElementById('loading-screen');
+            const envelopeContainer = document.getElementById('envelope-container');
+            const envelope = document.getElementById('wedding-envelope');
+            const overlay = document.getElementById('intro-overlay');
+            const mainContent = document.getElementById('main-content');
+
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+                envelopeContainer.style.display = 'block';
+                setTimeout(() => envelopeContainer.classList.add('visible'), 50);
+            }, 3500);
+
+            envelope.addEventListener('click', () => {
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    updateReveal();
+                    updateCountdown();
+                }, 800);
+            });
+        });
+
+        // Gallery Navigation Logic
+        const showGalleryBtn = document.getElementById('show-gallery-btn');
+        const backToHomeBtn = document.getElementById('back-to-home');
+        const mainContentElement = document.getElementById('main-content');
+        const galleryPage = document.getElementById('prenup-gallery-page');
+
+        if(showGalleryBtn) {
+            showGalleryBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                mainContentElement.style.display = 'none';
+                galleryPage.classList.add('active');
+                window.scrollTo(0, 0);
+                // Trigger masonry reveal
+                setTimeout(() => {
+                    const items = document.querySelectorAll('.masonry-item');
+                    items.forEach((item, index) => {
+                        setTimeout(() => {
+                            item.classList.add('active');
+                        }, index * 100);
+                    });
+                }, 100);
+            });
+        }
+
+        if(backToHomeBtn) {
+            backToHomeBtn.addEventListener('click', () => {
+                galleryPage.classList.remove('active');
+                mainContentElement.style.display = 'block';
+                document.querySelectorAll('.masonry-item').forEach(item => item.classList.remove('active'));
+                document.querySelectorAll('.reveal').forEach(el => el.classList.remove('active'));
+                updateReveal();
+                window.scrollTo(0, 0);
+            });
+        }
+
+        // Music logic
+        const music = document.getElementById('weddingMusic');
+        const playBtn = document.getElementById('playBtn');
+        const muteBtn = document.getElementById('muteBtn');
+        const backBtn = document.getElementById('backBtn');
+        const forwardBtn = document.getElementById('forwardBtn');
+        const visualizer = document.getElementById('visualizer');
+        const progressBar = document.getElementById('progressBar');
+        const progressContainer = document.getElementById('progressContainer');
+
+        if (playBtn && music) {
+            playBtn.addEventListener('click', () => {
+                if (music.paused) {
+                    music.play();
+                    playBtn.innerText = 'pause';
+                    visualizer.classList.remove('hidden');
+                    visualizer.classList.add('flex');
+                } else {
+                    music.pause();
+                    playBtn.innerText = 'play_arrow';
+                    visualizer.classList.remove('flex');
+                    visualizer.classList.add('hidden');
+                }
+            });
+
+            // Handle track ending (Reset for next play)
+            music.addEventListener('ended', () => {
+                playBtn.innerText = 'play_arrow';
+                visualizer.classList.remove('flex');
+                visualizer.classList.add('hidden');
+                music.currentTime = 0;
+            });
+
+            // Progress bar update
+            music.addEventListener('timeupdate', () => {
+                const percentage = (music.currentTime / music.duration) * 100;
+                progressBar.style.width = percentage + '%';
+            });
+
+            // Manual Scrubbing logic
+            if (progressContainer) {
+                progressContainer.addEventListener('click', (e) => {
+                    const rect = progressContainer.getBoundingClientRect();
+                    const pos = (e.clientX - rect.left) / rect.width;
+                    music.currentTime = pos * music.duration;
+                });
+            }
+        }
+
+        // Back/Forward logic
+        if (backBtn && music) {
+            backBtn.addEventListener('click', () => {
+                music.currentTime = Math.max(0, music.currentTime - 10);
+            });
+        }
+        if (forwardBtn && music) {
+            forwardBtn.addEventListener('click', () => {
+                music.currentTime = Math.min(music.duration, music.currentTime + 10);
+            });
+        }
+
+        // Mute logic
+        if (muteBtn && music) {
+            muteBtn.addEventListener('click', () => {
+                music.muted = !music.muted;
+                muteBtn.innerText = music.muted ? 'volume_off' : 'volume_up';
+                muteBtn.style.opacity = music.muted ? '1' : '0.6';
+            });
+        }
+
+        // Existing Carousel Script
+        const carousel = document.getElementById('venue-carousel');
+        const dots = [document.getElementById('dot0'), document.getElementById('dot1')];
+
+        if(carousel) {
+            carousel.addEventListener('scroll', () => {
+                const width = carousel.offsetWidth;
+                const scrollLeft = carousel.scrollLeft;
+                const activeIndex = Math.round(scrollLeft / width);
+
+                dots.forEach((dot, index) => {
+                    if (index === activeIndex) {
+                        dot.classList.add('active', 'bg-sage-green');
+                        dot.classList.remove('bg-white/50');
+                    } else {
+                        dot.classList.remove('active', 'bg-sage-green');
+                        dot.classList.add('bg-white/50');
+                    }
+                });
+            });
+        }
+
+        // --- NEW SCROLL REVEAL SCRIPT ---
+        function updateReveal() {
+            const observerOptions = {
+                threshold: 0.12,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        const children = entry.target.querySelectorAll('.reveal-child');
+                        children.forEach((child, index) => {
+                            setTimeout(() => child.classList.add('active'), index * 100);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        document.addEventListener('DOMContentLoaded', updateReveal);
+
+        // Countdown Timer
+        function updateCountdown() {
+            const targetDate = new Date("December 26, 2026 14:00:00").getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                const status = document.getElementById('countdown-status');
+                if(status) status.innerText = "The celebration has begun!";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const dEl = document.getElementById('days');
+            const hEl = document.getElementById('hours');
+            const mEl = document.getElementById('mins');
+            const sEl = document.getElementById('secs');
+            const status = document.getElementById('countdown-status');
+
+            if(dEl) dEl.innerText = days < 10 ? '0' + days : days;
+            if(hEl) hEl.innerText = hours < 10 ? '0' + hours : hours;
+            if(mEl) mEl.innerText = minutes < 10 ? '0' + minutes : minutes;
+            if(sEl) sEl.innerText = seconds < 10 ? '0' + seconds : seconds;
+            if(status) status.innerText = "Days until our celebration";
+        }
+        setInterval(updateCountdown, 1000);
+
+        // AJAX Form Submission
+        const rsvpForm = document.getElementById('rsvp-form');
+        const rsvpStatus = document.getElementById('rsvp-status');
+        const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
+
+        if(rsvpForm) {
+            rsvpForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                rsvpSubmitBtn.disabled = true;
+                rsvpSubmitBtn.innerText = "Sending...";
+                
+                const formData = new FormData(rsvpForm);
+                
+                try {
+                    const response = await fetch("https://formspree.io/f/mbdylwqp", {
+                        method: "POST",
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        rsvpForm.reset();
+                        rsvpStatus.innerText = "Thank you! Your RSVP has been sent.";
+                        rsvpStatus.classList.remove('hidden');
+                        rsvpSubmitBtn.innerText = "Sent Successfully";
+                    } else {
+                        rsvpStatus.innerText = "Oops! There was a problem. Please try again.";
+                        rsvpStatus.classList.remove('hidden');
+                        rsvpSubmitBtn.disabled = false;
+                        rsvpSubmitBtn.innerText = "Submit";
+                    }
+                } catch (error) {
+                    rsvpStatus.innerText = "Oops! Error connecting to the server.";
+                    rsvpStatus.classList.remove('hidden');
+                    rsvpSubmitBtn.disabled = false;
+                    rsvpSubmitBtn.innerText = "Submit";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
